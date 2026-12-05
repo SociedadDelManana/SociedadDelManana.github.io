@@ -16,7 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'">
 
   <style>
     .filtros-wrapper {
@@ -318,14 +317,16 @@
       .actividades-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="diseno.css">
+  <script defer src="interacciones.js"></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="nav-container container">
-      <a href="index.html" class="logo">MDM</a>
+      <a href="index.html" class="logo" aria-label="Médicos del Mañana, inicio"><i aria-hidden="true"></i>MDM</a>
       <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navbar" aria-label="Abrir menú">
-        <img src="imagenes/menu.png" class="menu-icono" alt="Menú">
+        <span class="menu-lines" aria-hidden="true"></span>
       </button>
       <nav id="navbar" class="navbar">
         <ul>
@@ -942,45 +943,7 @@ La jornada incluyó una sesión teórica y un taller práctico de vendajes, como
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
-    AOS.init({ duration: 900, once: true });
-
-const filtrosWrapper = document.querySelector('.filtros-wrapper');
-const UMBRAL = 80;
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > UMBRAL) {
-    filtrosWrapper.classList.add('oculto');
-  } else {
-    filtrosWrapper.classList.remove('oculto');
-  }
-}, { passive: true });
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-
-  window.requestAnimationFrame(() => {
-    const current = window.scrollY;
-    const diff = current - lastScroll;
-
-    if (current <= UMBRAL) {
-      // Cerca del tope: siempre visible
-      filtrosWrapper.classList.remove('oculto');
-      lastScroll = current;
-    } else if (Math.abs(diff) > DELTA_MIN) {
-      if (diff > 0) {
-        filtrosWrapper.classList.add('oculto');   // bajando de verdad
-      } else {
-        filtrosWrapper.classList.remove('oculto'); // subiendo de verdad
-      }
-      lastScroll = current;
-    }
-
-    ticking = false;
-  });
-}, { passive: true });
-
     let filtroAño      = 'todos';
     let filtroPrograma = 'todos';
 
