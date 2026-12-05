@@ -16,17 +16,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="diseno.css">
-  <script defer src="interacciones.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'">
 </head>
 <body>
 
   
   <header class="site-header">
     <div class="nav-container container">
-      <a href="index.html" class="logo" aria-label="Médicos del Mañana, inicio"><i aria-hidden="true"></i>MDM</a>
+      <a href="index.html" class="logo">MDM</a>
       <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navbar" aria-label="Abrir menú">
-        <span class="menu-lines" aria-hidden="true"></span>
+        <img src="imagenes/menu.png" class="menu-icono" alt="Menú">
       </button>
       <nav id="navbar" class="navbar">
         <ul>
@@ -173,6 +172,15 @@
     </div>
   </footer>
 
-  
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+    const toggle = document.getElementById('menu-toggle');
+    const navbar = document.getElementById('navbar');
+    toggle.addEventListener('click', () => {
+      const isOpen = navbar.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
 </body>
 </html>
